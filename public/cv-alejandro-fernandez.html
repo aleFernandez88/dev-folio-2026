@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Alejandro Fernández</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --indigo: #6366F1;
+      --indigo-light: #EEF2FF;
+      --text: #111827;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --bg: #ffffff;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      background: #F3F4F6;
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 800px;
+      margin: 32px auto;
+      background: var(--bg);
+      box-shadow: 0 4px 32px rgba(0,0,0,0.10);
+    }
+
+    /* HEADER */
+    .header {
+      padding: 40px 48px 32px;
+      border-bottom: 2px solid var(--indigo);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .header-name h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 32px;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .header-name h1 span {
+      color: var(--indigo);
+    }
+
+    .header-name .role {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .header-contact {
+      text-align: right;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .header-contact a {
+      color: var(--indigo);
+      text-decoration: none;
+    }
+
+    /* BODY LAYOUT */
+    .body {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 0;
+    }
+
+    .main {
+      padding: 32px 48px;
+      border-right: 1px solid var(--border);
+    }
+
+    .sidebar {
+      padding: 32px 28px;
+    }
+
+    /* SECTIONS */
+    .section { margin-bottom: 28px; }
+    .section:last-child { margin-bottom: 0; }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--indigo);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--indigo-light);
+      margin-bottom: 16px;
+    }
+
+    /* PERFIL */
+    .profile p {
+      color: #374151;
+      line-height: 1.7;
+      font-size: 13px;
+    }
+
+    /* EXPERIENCIA */
+    .exp-item { margin-bottom: 20px; }
+    .exp-item:last-child { margin-bottom: 0; }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2px;
+    }
+
+    .exp-role {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .exp-period {
+      font-size: 11px;
+      color: var(--indigo);
+      font-weight: 500;
+      background: var(--indigo-light);
+      padding: 2px 8px;
+      border-radius: 20px;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    .exp-company {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-style: italic;
+    }
+
+    .exp-item ul {
+      padding-left: 14px;
+      color: #374151;
+      line-height: 1.7;
+    }
+
+    .exp-item ul li { margin-bottom: 2px; }
+
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #F3F4F6;
+      color: #374151;
+      border: 1px solid var(--border);
+    }
+
+    /* SIDEBAR — HABILIDADES */
+    .skill-group { margin-bottom: 20px; }
+
+    .skill-group-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .skill-tag {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--indigo-light);
+      color: var(--indigo);
+      font-weight: 500;
+    }
+
+    /* TOOLS con color de marca */
+    .tool-tag {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 500;
+      border-left: 3px solid;
+    }
+
+    /* EDUCACIÓN */
+    .edu-item { margin-bottom: 14px; }
+    .edu-item:last-child { margin-bottom: 0; }
+
+    .edu-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .edu-detail {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* IDIOMAS */
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .lang-item:last-child { border-bottom: none; }
+    .lang-level {
+      font-size: 10.5px;
+      color: var(--indigo);
+      font-weight: 600;
+      background: var(--indigo-light);
+      padding: 1px 7px;
+      border-radius: 10px;
+    }
+
+    /* LINKS */
+    .link-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--indigo);
+      text-decoration: none;
+      padding: 3px 0;
+    }
+
+    .link-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--indigo);
+      flex-shrink: 0;
+    }
+
+    /* PRINT */
+    @media print {
+      body { background: white; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-name">
+      <h1>Alejandro <span>Fernández</span></h1>
+      <div class="role">Frontend Developer · Diseñador Web · Docente Digital</div>
+    </div>
+    <div class="header-contact">
+      <div>El Pinar, Uruguay · <a href="https://wa.me/598097198425">+598 097 198 425</a></div>
+      <div><a href="mailto:alejandro.d.fernandez.88@gmail.com">alejandro.d.fernandez.88@gmail.com</a></div>
+      <div><a href="https://www.linkedin.com/in/alefernandez88">linkedin.com/in/alefernandez88</a></div>
+      <div><a href="https://github.com/aleFernandez88">github.com/aleFernandez88</a></div>
+      <div><a href="https://alefernandez88.github.io/alejandro-portfolio/">Portfolio</a></div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <!-- PERFIL -->
+      <div class="section profile">
+        <div class="section-title">Perfil Profesional</div>
+        <p>
+          Frontend Developer y diseñador web con más de 3 años de experiencia en proyectos digitales,
+          e-commerce y creación de contenido visual para marcas y emprendimientos. Me especializo en
+          desarrollar soluciones digitales completas combinando código limpio, identidad visual fuerte
+          y orientación a resultados.<br><br>
+          Como docente en CoderHouse formé a más de 100 estudiantes en e-commerce, desarrollo web
+          y productos digitales con IA, desarrollando sólidas habilidades de comunicación, mentoría
+          y trabajo en equipo. Disponible para proyectos freelance, colaboraciones y posiciones de
+          tiempo completo.
+        </p>
+      </div>
+
+      <!-- EXPERIENCIA -->
+      <div class="section">
+        <div class="section-title">Experiencia</div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">Docente / Tutor Digital</div>
+            <span class="exp-period">2023 — Presente</span>
+          </div>
+          <div class="exp-company">CoderHouse</div>
+          <ul>
+            <li>Dictado de cursos de E-commerce, Desarrollo Web y Productos Digitales con IA.</li>
+            <li>Mentoría personalizada a más de 100 estudiantes con seguimiento de proyectos reales.</li>
+            <li>Resolución de consultas técnicas y acompañamiento en trabajos prácticos.</li>
+            <li>Coordinación con equipos académicos y adaptación de contenido según el grupo.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="tag">Docencia</span>
+            <span class="tag">E-commerce</span>
+            <span class="tag">IA Aplicada</span>
+            <span class="tag">Mentoring</span>
+            <span class="tag">Comunicación</span>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">Frontend Developer & Diseñador Web</div>
+            <span class="exp-period">2022 — Presente</span>
+          </div>
+          <div class="exp-company">Freelance — Proyectos propios y clientes</div>
+          <ul>
+            <li>Desarrollo de sitios web modernos, responsivos y optimizados para SEO.</li>
+            <li>Diseño de interfaces con foco en experiencia de usuario y estética visual.</li>
+            <li>Construcción de landing pages de alta conversión y tiendas e-commerce.</li>
+            <li>Gestión completa de proyectos: desde el brief hasta el deploy.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="tag">React</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">TailwindCSS</span>
+            <span class="tag">Shopify</span>
+            <span class="tag">UI/UX</span>
+            <span class="tag">GitHub Pages</span>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">Diseño Visual, Branding & Contenido</div>
+            <span class="exp-period">2021 — Presente</span>
+          </div>
+          <div class="exp-company">Proyectos independientes y clientes directos</div>
+          <ul>
+            <li>Creación de identidades visuales completas: logo, paleta, tipografía y manual de marca.</li>
+            <li>Producción de contenido para redes: reels, shorts, carruseles y piezas promocionales.</li>
+            <li>Estrategia de presencia digital y comunicación visual para emprendimientos.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="tag">Branding</span>
+            <span class="tag">Canva</span>
+            <span class="tag">CapCut</span>
+            <span class="tag">DaVinci Resolve</span>
+            <span class="tag">Instagram</span>
+            <span class="tag">YouTube</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- EDUCACIÓN -->
+      <div class="section">
+        <div class="section-title">Educación</div>
+        <div class="edu-item">
+          <div class="edu-name">Ingeniería en Sistemas de Información</div>
+          <div class="edu-detail">Universidad Tecnológica Nacional (UTN) — Argentina · 2 años cursados</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-name">Escuela Técnica Juan José Gómez Araujo</div>
+          <div class="edu-detail">Formación técnica</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- HABILIDADES TÉCNICAS -->
+      <div class="section">
+        <div class="section-title">Stack Dev</div>
+        <div class="skill-group">
+          <div class="skill-list">
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">TailwindCSS</span>
+            <span class="skill-tag">Git / GitHub</span>
+            <span class="skill-tag">Vite</span>
+            <span class="skill-tag">Shopify</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERRAMIENTAS -->
+      <div class="section">
+        <div class="section-title">Herramientas</div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Diseño</div>
+          <div class="skill-list">
+            <span class="tool-tag" style="background:#F24E1E15;color:#F24E1E;border-color:#F24E1E">Figma</span>
+            <span class="tool-tag" style="background:#00C4CC15;color:#00A8B0;border-color:#00C4CC">Canva</span>
+            <span class="tool-tag" style="background:#1E90FF15;color:#1E90FF;border-color:#1E90FF">Photopea</span>
+          </div>
+        </div>
+
+        <div class="skill-group" style="margin-top:10px">
+          <div class="skill-group-title">Video</div>
+          <div class="skill-list">
+            <span class="tool-tag" style="background:#FF6B3515;color:#FF6B35;border-color:#FF6B35">DaVinci Resolve</span>
+            <span class="tool-tag" style="background:#FE2C5515;color:#FE2C55;border-color:#FE2C55">CapCut</span>
+          </div>
+        </div>
+
+        <div class="skill-group" style="margin-top:10px">
+          <div class="skill-group-title">IA</div>
+          <div class="skill-list">
+            <span class="tool-tag" style="background:#10A37F15;color:#10A37F;border-color:#10A37F">ChatGPT</span>
+            <span class="tool-tag" style="background:#A78BFA15;color:#7C3AED;border-color:#A78BFA">Midjourney</span>
+            <span class="tool-tag" style="background:#4285F415;color:#4285F4;border-color:#4285F4">Google AI Studio</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPETENCIAS -->
+      <div class="section">
+        <div class="section-title">Competencias</div>
+        <div class="skill-list">
+          <span class="tag">Diseño UI/UX</span>
+          <span class="tag">E-commerce</span>
+          <span class="tag">Branding</span>
+          <span class="tag">Marketing Digital</span>
+          <span class="tag">Contenido Visual</span>
+          <span class="tag">Mentoría</span>
+          <span class="tag">Trabajo en equipo</span>
+          <span class="tag">Orientación a resultados</span>
+        </div>
+      </div>
+
+      <!-- IDIOMAS -->
+      <div class="section">
+        <div class="section-title">Idiomas</div>
+        <div class="lang-item">
+          <span>Español</span>
+          <span class="lang-level">Nativo</span>
+        </div>
+        <div class="lang-item">
+          <span>Inglés</span>
+          <span class="lang-level">Técnico</span>
+        </div>
+      </div>
+
+      <!-- LINKS -->
+      <div class="section">
+        <div class="section-title">Links</div>
+        <a class="link-item" href="https://alefernandez88.github.io/alejandro-portfolio/">
+          <span class="link-dot"></span> Portfolio
+        </a>
+        <a class="link-item" href="https://github.com/aleFernandez88">
+          <span class="link-dot"></span> GitHub
+        </a>
+        <a class="link-item" href="https://www.linkedin.com/in/alefernandez88">
+          <span class="link-dot"></span> LinkedIn
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>
